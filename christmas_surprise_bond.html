@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A little Christmas surprise for Bond 🎄</title>
+<style>
+:root{--red:#d94b62;--green:#286b55;--cream:#fff8ec;--pink:#ffd9df}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow-x:hidden;font-family:Georgia,serif;color:#653c45;background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),linear-gradient(160deg,#fce7e8,#fff6e8 55%,#dcefe5);background-size:44px 44px,auto;text-align:center}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-20px;color:white;text-shadow:0 1px 4px #d7aeb4;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{width:min(92%,680px);margin:30px auto;padding:28px 18px 36px;background:#ffffffc9;border:2px solid #fff;border-radius:28px;box-shadow:0 12px 35px #9c63732b;position:relative}
+.pill{display:inline-block;background:#e9f3e9;color:var(--green);border-radius:99px;padding:7px 14px;font: bold 12px Arial;letter-spacing:2px}
+h1{font-size:clamp(2.2rem,8vw,4rem);color:var(--red);margin:12px 0 4px}h2{color:var(--green);font-size:1.55rem;margin:8px}
+.scene{display:flex;align-items:end;justify-content:center;gap:12px;margin:20px auto 10px;min-height:205px}
+.girl{font-size:105px;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 7px 4px #9c637322)}@keyframes bob{50%{transform:translateY(-9px)}}
+.tree{font-size:112px;animation:sway 3s ease-in-out infinite;transform-origin:bottom}@keyframes sway{50%{transform:rotate(4deg)}}
+.gift{font-size:76px;cursor:pointer;animation:wiggle 1.5s infinite;filter:drop-shadow(0 6px 4px #9c637322)}@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+p{font-size:1.08rem;line-height:1.65;margin:10px auto;max-width:510px}.hint{font:13px Arial;color:#9b6870}
+button{border:0;border-radius:999px;padding:13px 22px;background:var(--red);color:white;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #a83349;margin:8px}button:hover{transform:translateY(-2px)}
+#letter{display:none;margin:22px auto 0;padding:22px 18px;background:#fff4f2;border:1px dashed #e79aa7;border-radius:20px;max-width:500px;animation:pop .5s ease}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.heart{position:fixed;bottom:-30px;color:#e8788b;animation:rise 4s linear forwards;pointer-events:none}@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+footer{font:12px Arial;color:#a77b7d;margin-top:25px}
+</style></head>
+<body><div class="snow" id="snow"></div>
+<main><span class="pill">A LITTLE CHRISTMAS SURPRISE</span><h1>Merry Christmas, Bond! 🎄</h1><h2>Someone has a gift for you…</h2>
+<div class="scene"><div class="girl" aria-label="cute cartoon girl">🧑🏻‍🎄</div><div class="tree">🎄</div><div class="gift" id="gift" title="Tap the gift">🎁</div></div>
+<p>Hey Bond! A little Christmas visitor came all this way just to bring you something special. 💗</p>
+<p class="hint">Tap the gift box to open your surprise ↓</p><button id="open">Open your gift 🎁</button>
+<section id="letter"><div style="font-size:42px">💌</div><h2>To my favourite person, Bond ❤️</h2><p>Merry Christmas! I hope your day is full of happiness, warmth and little reasons to smile. This tiny surprise comes with a big wish: may your days be as lovely as you make mine. Thank you for being you. 🎄✨</p><p><strong>Sending you lots of Christmas love! ❤️</strong></p><div style="font-size:32px">🎅🏻💝🎁</div></section>
+<footer>Made with a little Christmas magic ✨</footer></main>
+<script>
+const snow=document.getElementById('snow');for(let i=0;i<35;i++){let s=document.createElement('span');s.className='flake';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*15)+'px';s.style.animationDuration=(5+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';snow.appendChild(s)}
+function openGift(){document.getElementById('letter').style.display='block';document.getElementById('open').textContent='Gift opened! ❤️';document.getElementById('gift').textContent='💝';for(let i=0;i<18;i++){let h=document.createElement('span');h.className='heart';h.textContent=['♥','💗','✨'][i%3];h.style.left=Math.random()*100+'%';h.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),5200)}}
+document.getElementById('open').addEventListener('click',openGift);document.getElementById('gift').addEventListener('click',openGift);
+</script></body></html>
